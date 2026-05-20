@@ -1,0 +1,8 @@
+export { default as Resumen } from './Resumen'
+export { default as Marco } from './Marco'
+export { default as Delitos } from './Delitos'
+export { default as Comparacion } from './Comparacion'
+export { default as Responsabilidades } from './Responsabilidades'
+export { default as Datos } from './Datos'
+export { default as Conclusiones } from './Conclusiones'
+export { default as Prompts } from './Prompts'

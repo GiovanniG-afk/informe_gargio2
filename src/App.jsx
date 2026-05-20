@@ -7,6 +7,7 @@ import Responsabilidades from './components/Responsabilidades'
 import Datos from './components/Datos'
 import Conclusiones from './components/Conclusiones'
 import Prompts from './components/Prompts'
+import DocsRenderer from './components/DocsRenderer'
 
 export default function App() {
   return (
@@ -24,6 +25,7 @@ export default function App() {
         <Datos />
         <Conclusiones />
         <Prompts />
+        <DocsRenderer />
       </main>
     </div>
   )

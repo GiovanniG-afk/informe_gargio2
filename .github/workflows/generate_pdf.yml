@@ -1,0 +1,34 @@
+name: Generar PDF del informe
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Instalar dependencias del sistema (pandoc, texlive)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-latex-recommended texlive-fonts-recommended
+
+      - name: Generar PDF desde Markdown
+        run: |
+          if [ -f informe_gargio_full.md ]; then
+            pandoc informe_gargio_full.md -o informe_gargio.pdf --pdf-engine=xelatex
+          else
+            mkdir -p tmp_md
+            cat public/docs/informe_gargio/*.md > tmp_md/combined.md
+            pandoc tmp_md/combined.md -o informe_gargio.pdf --pdf-engine=xelatex
+          fi
+
+      - name: Subir artifact PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe_gargio_pdf
+          path: informe_gargio.pdf

@@ -4,7 +4,8 @@ Sitio React (Vite) que presenta el análisis legal del caso EMCO Chile 2023 seg�
 
 Estructura relevante:
 - `src/components/` — componentes React por sección (ya creados).
-- `public/docs/informe_gargio/` — archivos Markdown con el contenido del informe.
+- `docs_gargio/` — archivos Markdown con el contenido del informe.
+- `public/docs_gargio/` — copia de los archivos Markdown para servirlos desde el sitio.
 
 Instalación y ejecución (requiere Node.js >= 18):
 
@@ -21,9 +22,9 @@ npm run preview
 ```
 
 Despliegue en Vercel:
-1. Subir el repositorio a GitHub llamado `informe_gargio2` si `informe_gargio` ya existe.
+1. Subir el repositorio a GitHub con el nombre `informe_gargio` o el patrón `informe_<aaa><nnn>` que corresponda.
 2. Conectar el repositorio en Vercel (Framework: Vite). Vercel detecta `npm run build`.
-3. Asegurar que la carpeta `public/docs/informe_gargio` esté incluida en el repo.
+3. Asegurar que la carpeta `public/docs_gargio` esté incluida en el repo.
 
 Cómo ver la URL de Vercel:
 

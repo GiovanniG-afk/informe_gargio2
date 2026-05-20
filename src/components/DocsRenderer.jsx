@@ -22,7 +22,7 @@ export default function DocsRenderer() {
     async function load() {
       setLoading(true)
       try {
-        const resp = await fetch(`/docs/informe_gargio/${files[current]}`)
+        const resp = await fetch(`/docs_gargio/${files[current]}`)
         if (!resp.ok) throw new Error('No se pudo cargar')
         const text = await resp.text()
         setContent(text)

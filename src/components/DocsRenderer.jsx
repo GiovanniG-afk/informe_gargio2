@@ -2,6 +2,43 @@ import React, { useEffect, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
+function remarkTableDataLabels() {
+  return (tree) => {
+    function nodeToString(node) {
+      if (typeof node === 'string') return node
+      if (node.value) return String(node.value)
+      if (!node.children) return ''
+      return node.children.map(nodeToString).join('')
+    }
+
+    function visit(node) {
+      if (!node || !node.type) return
+      if (node.type === 'table') {
+        const [headerRow, ...bodyRows] = node.children || []
+        const labels = headerRow && headerRow.type === 'tableRow'
+          ? (headerRow.children || []).map(nodeToString)
+          : []
+
+        bodyRows.forEach((row) => {
+          if (row.type === 'tableRow' && Array.isArray(row.children)) {
+            row.children.forEach((cell, index) => {
+              if (!cell.data) cell.data = {}
+              if (!cell.data.hProperties) cell.data.hProperties = {}
+              cell.data.hProperties['data-label'] = labels[index] || ''
+            })
+          }
+        })
+      }
+
+      if (Array.isArray(node.children)) {
+        node.children.forEach(visit)
+      }
+    }
+
+    visit(tree)
+  }
+}
+
 export default function DocsRenderer() {
   const files = [
     '01_resumen_gargio.md',
@@ -36,23 +73,13 @@ export default function DocsRenderer() {
   }, [current])
 
   return (
-    <section className="bg-white shadow rounded p-6">
-      <h2 className="text-2xl font-semibold mb-4">Documento: contenido Markdown</h2>
+    <section id="documento-contenido" className="bg-white shadow-xl rounded-3xl border border-gargio-200 p-6 dark:border-gargio-500 dark:bg-slate-950 dark:text-slate-100 dark:shadow-slate-950/40">
+      <h2 className="text-2xl font-semibold mb-4 text-slate-900 dark:text-slate-100">Documento: contenido</h2>
 
-      <div className="mb-4 flex gap-2 flex-wrap">
-        {files.map((f, i) => (
-          <button
-            key={f}
-            onClick={() => setCurrent(i)}
-            className={`px-3 py-1 rounded border ${i === current ? 'bg-sky-600 text-white' : 'bg-slate-50'}`}
-          >
-            {f.replace(/\d+_|_gargio|\.md/g, '').replace(/_/g, ' ').trim() || f}
-          </button>
-        ))}
-      </div>
+      {/* Removed internal document selector to use the main sidebar navigation instead */}
 
-      <div className="prose max-w-none">
-        {loading ? <p>Cargando...</p> : <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>}
+      <div className="markdown-body max-w-none text-slate-700 overflow-x-visible rounded-2xl border border-slate-200 bg-slate-50/80 p-4 dark:border-gargio-500 dark:bg-slate-900/80 dark:text-slate-200" aria-live="polite">
+        {loading ? <p>Cargando...</p> : <ReactMarkdown remarkPlugins={[remarkGfm, remarkTableDataLabels]}>{content}</ReactMarkdown>}
       </div>
     </section>
   )
